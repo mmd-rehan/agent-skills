@@ -23,6 +23,16 @@ Name files so the log can reference them: `<Name>_CV_<Angle>.docx` for bases and
 - Netherlands, Nordics: concise, English is fine for tech roles.
 - Japan and some other markets may expect specific formats. If the posting asks for a particular format, follow it.
 
+## Profession conventions
+
+Check what the field expects in `professions.md` and in the postings. Common differences:
+- Regulated work (healthcare, teaching, law, trades, aviation): put licences and registrations straight after the summary.
+- Creative work: link the portfolio in the contact line. A designed CV can go to a person, the plain one goes to the form.
+- Academia and research: a full academic CV with publications, grants and teaching has no two-page limit.
+- Public sector: answer each listed criterion explicitly, in the format they ask for.
+- Shift, trade and service jobs: one page with licences, availability and experience first.
+- Students and first jobs: education first, then placements, projects and part-time work.
+
 ## Writing bullets
 
 Pattern: action verb, what was done, how or with what, measurable result. Pull numbers only from the achievements bank. If no number exists, use a concrete scale signal that is true (number of users, devices, countries, team size) rather than inventing a percentage.

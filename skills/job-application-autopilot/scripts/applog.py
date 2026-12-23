@@ -4,7 +4,9 @@
 Standard library only. The log is a Markdown table so humans and agents can both read it.
 
 Usage:
-  applog.py init   <career-folder>
+  applog.py init     <career-folder> [--profile SLUG --person NAME --profession P]
+  applog.py profiles <career-folder>
+  applog.py ready    <career-folder> [--profile SLUG]
   applog.py check  --log LOG --company C --role R [--url U]
   applog.py add    --log LOG --company C --role R [--location L] [--source S]
                    [--cv FILE] [--status Applied] [--notes N] [--url U] [--date YYYY-MM-DD] [--force]
@@ -12,10 +14,14 @@ Usage:
   applog.py stats  --log LOG [--since YYYY-MM-DD]
 
 LOG may be the log file or the career folder (then applications/application-log.md is used).
-Exit codes: check returns 1 when a likely duplicate exists, add returns 1 when it refuses a duplicate.
+With several profiles, add --profile SLUG to check, add, status and stats.
+Duplicates are also looked for in the other profiles of the same person.
+Exit codes: check returns 1 when a likely duplicate exists, add returns 1 when it refuses a duplicate,
+ready returns 1 when setup is incomplete, 2 means the profile is missing or ambiguous.
 """
 import argparse
 import datetime as dt
+import json
 import re
 import shutil
 import sys
@@ -25,14 +31,54 @@ from pathlib import Path
 COLUMNS = ["Date", "Company", "Role", "Location", "Source", "CV", "Status", "Notes", "URL"]
 HEADER = "| " + " | ".join(COLUMNS) + " |\n" + "|" + "---|" * len(COLUMNS) + "\n"
 LOG_REL = Path("applications") / "application-log.md"
+REQUIRED = {
+    "master.md": ["Profession", "Name on documents", "Email for applications"],
+    "answers.md": ["Target titles", "Target countries / cities / remote", "Needs visa sponsorship", "Autonomy"],
+}
 POSITIVE = {"interview", "offer", "action needed", "assessment", "call"}
 COMPANY_SUFFIXES = r"\b(inc|ltd|limited|llc|gmbh|bv|b\.v|ag|sa|plc|group|corp|corporation|co|technologies|technology)\b"
 STOP_WORDS = {"the", "a", "an", "and", "of", "for", "to", "in", "at", "with", "m", "f", "d", "x", "w", "remote", "hybrid"}
 
 
-def log_path(p):
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def fail(msg):
+    print(msg, file=sys.stderr)
+    sys.exit(2)
+
+
+def profile_dirs(root):
+    base = root / "profiles"
+    return sorted(d for d in base.iterdir() if d.is_dir() and not d.name.startswith(".")) if base.is_dir() else []
+
+
+def profile_meta(ws):
+    f = ws / "profile.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def workspace(folder, profile=""):
+    """The folder holding master.md: the career folder itself, or one of its profiles."""
+    root = Path(folder).expanduser().resolve()
+    found = profile_dirs(root)
+    names = ", ".join(d.name for d in found) or "none"
+    if profile:
+        for d in found:
+            if d.name == slugify(profile):
+                return d
+        fail(f"No profile '{profile}' in {root}. Profiles: {names}")
+    if (root / "master.md").exists() or not found:
+        return root
+    if len(found) == 1:
+        return found[0]
+    fail(f"Several profiles exist ({names}). Choose one with --profile.")
+
+
+def log_path(p, profile=""):
     p = Path(p).expanduser()
-    return p / LOG_REL if p.is_dir() else p
+    return workspace(p, profile) / LOG_REL if p.is_dir() else p
 
 
 def norm_company(s):
@@ -88,8 +134,29 @@ def find_dupes(rows, company, role, url=None):
     return out
 
 
+def all_dupes(path, company, role, url=None):
+    """Matches in this log, then in the other profiles of the same person."""
+    out = [(r, "") for r in find_dupes(read_rows(path), company, role, url)]
+    ws = path.resolve().parent.parent
+    person = slugify(profile_meta(ws).get("person", ""))
+    if ws.parent.name == "profiles" and person:
+        for d in profile_dirs(ws.parent.parent):
+            if d != ws and slugify(profile_meta(d).get("person", "")) == person:
+                out += [(r, f" | profile {d.name}") for r in find_dupes(read_rows(d / LOG_REL), company, role, url)]
+    return out
+
+
 def cmd_init(a):
     root = Path(a.folder).expanduser()
+    if a.profile:
+        slug = slugify(a.profile)
+        if not slug:
+            fail("--profile needs at least one letter a-z or digit.")
+        root = root / "profiles" / slug
+        root.mkdir(parents=True, exist_ok=True)
+        meta = profile_meta(root)
+        meta.update({k: v for k, v in [("person", a.person), ("profession", a.profession)] if v})
+        (root / "profile.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     assets = Path(__file__).resolve().parent.parent / "assets"
     for d in ["inputs", "cvs", "applications"]:
         (root / d).mkdir(parents=True, exist_ok=True)
@@ -98,29 +165,72 @@ def cmd_init(a):
         target = root / dst
         if not target.exists() and (assets / src).exists():
             shutil.copy(assets / src, target)
+            if dst == "master.md" and a.profession:
+                text = target.read_text(encoding="utf-8")
+                target.write_text(text.replace("- Profession:", f"- Profession: {a.profession}", 1), encoding="utf-8")
     ensure_log(root / LOG_REL)
     print(f"Workspace ready at {root}. Put career material in {root / 'inputs'}.")
 
 
+def cmd_profiles(a):
+    root = Path(a.folder).expanduser()
+    found = profile_dirs(root)
+    if not found:
+        print("Single profile workspace." if (root / "master.md").exists() else "No profiles yet. Run init.")
+    for d in found:
+        m = profile_meta(d)
+        state = "setup incomplete" if missing_setup(d) else "ready"
+        print(f"{d.name} | {m.get('person') or '?'} | {m.get('profession') or '?'} | {state}")
+    return 0
+
+
+def missing_setup(ws):
+    problems = []
+    for name, fields in REQUIRED.items():
+        f = ws / name
+        text = f.read_text(encoding="utf-8") if f.exists() else ""
+        if not text:
+            problems.append(f"{name} is missing")
+            continue
+        for field in fields:
+            if not re.search(rf"^- {re.escape(field)}:[ \t]*\S", text, re.M):
+                problems.append(f"{name}: '{field}' is empty")
+    master = ws / "master.md"
+    if master.exists() and not re.search(r"^Status: CONFIRMED by candidate on \d{4}-\d{2}-\d{2}\s*$",
+                                         master.read_text(encoding="utf-8"), re.M):
+        problems.append("master.md: not confirmed by the candidate")
+    return problems
+
+
+def cmd_ready(a):
+    ws = workspace(a.folder, a.profile)
+    problems = missing_setup(ws)
+    if problems:
+        print(f"NOT READY ({ws}). Finish setup before searching or applying:")
+        for p in problems:
+            print(f"  - {p}")
+        return 1
+    print(f"READY ({ws}).")
+    return 0
+
+
 def cmd_check(a):
-    rows = read_rows(log_path(a.log))
-    d = find_dupes(rows, a.company, a.role, a.url)
+    d = all_dupes(log_path(a.log, a.profile), a.company, a.role, a.url)
     if d:
-        for r in d:
-            print(f"DUPLICATE? {r['Date']} | {r['Company']} | {r['Role']} | {r['Status']}")
+        for r, where in d:
+            print(f"DUPLICATE? {r['Date']} | {r['Company']} | {r['Role']} | {r['Status']}{where}")
         return 1
     print("OK, no earlier entry for this company and role.")
     return 0
 
 
 def cmd_add(a):
-    path = log_path(a.log)
+    path = log_path(a.log, a.profile)
     ensure_log(path)
-    rows = read_rows(path)
-    d = find_dupes(rows, a.company, a.role, a.url)
+    d = all_dupes(path, a.company, a.role, a.url)
     if d and not a.force:
-        for r in d:
-            print(f"REFUSED, likely duplicate: {r['Date']} | {r['Company']} | {r['Role']} | {r['Status']}")
+        for r, where in d:
+            print(f"REFUSED, likely duplicate: {r['Date']} | {r['Company']} | {r['Role']} | {r['Status']}{where}")
         print("Use --force to log anyway (for example a status-only skip note).")
         return 1
     vals = [a.date or dt.date.today().isoformat(), a.company, a.role, a.location, a.source, a.cv, a.status, a.notes, a.url]
@@ -131,7 +241,7 @@ def cmd_add(a):
 
 
 def cmd_status(a):
-    path = log_path(a.log)
+    path = log_path(a.log, a.profile)
     lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
     nc = norm_company(a.company)
     for i in range(len(lines) - 1, -1, -1):
@@ -154,7 +264,7 @@ def cmd_status(a):
 
 
 def cmd_stats(a):
-    rows = read_rows(log_path(a.log))
+    rows = read_rows(log_path(a.log, a.profile))
     if a.since:
         rows = [r for r in rows if r["Date"] >= a.since]
     status = Counter(r["Status"].split(" ")[0].lower() if r["Status"] else "unknown" for r in rows)
@@ -187,9 +297,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("init"); s.add_argument("folder"); s.set_defaults(fn=cmd_init)
+    for opt in ["profile", "person", "profession"]:
+        s.add_argument(f"--{opt}", default="")
+    s = sub.add_parser("profiles"); s.add_argument("folder"); s.set_defaults(fn=cmd_profiles)
+    s = sub.add_parser("ready"); s.add_argument("folder"); s.add_argument("--profile", default=""); s.set_defaults(fn=cmd_ready)
     for name, fn in [("check", cmd_check), ("add", cmd_add), ("status", cmd_status)]:
         s = sub.add_parser(name)
         s.add_argument("--log", default=".")
+        s.add_argument("--profile", default="")
         s.add_argument("--company", required=True)
         s.add_argument("--role", required=True)
         s.add_argument("--url", default="")
@@ -202,7 +317,7 @@ def main():
         if name == "status":
             s.add_argument("--status", required=True)
         s.set_defaults(fn=fn)
-    s = sub.add_parser("stats"); s.add_argument("--log", default="."); s.add_argument("--since", default=""); s.set_defaults(fn=cmd_stats)
+    s = sub.add_parser("stats"); s.add_argument("--log", default="."); s.add_argument("--since", default=""); s.add_argument("--profile", default=""); s.set_defaults(fn=cmd_stats)
     a = p.parse_args()
     sys.exit(a.fn(a) or 0)
 

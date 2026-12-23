@@ -37,7 +37,7 @@ Rebuild `applications/action-items.md` from `assets/action-items.template.md`:
 
 ## Update the log
 
-Set statuses in the application log (Rejected, Interview, Action needed) using `scripts/applog.py status`. Then the weekly stats reflect reality.
+Set statuses in the application log (Rejected, Interview, Action needed) using `python3 scripts/applog.py status`. Then the weekly stats reflect reality.
 
 ## Report
 

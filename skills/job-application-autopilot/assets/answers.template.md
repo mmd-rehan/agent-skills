@@ -8,11 +8,18 @@ Re-read this file at the start of every session. Add every newly answered form q
 - Seniority: (and titles to skip, for example junior, staff, principal, manager)
 - Target countries / cities / remote:
 - Excluded countries:
-- Needs visa sponsorship: Yes / No (where)
+- Needs visa sponsorship:
 - Relocation: willing? who pays?
-- Autonomy: approve first application then run / approve every application / prepare only
+- Autonomy:
+  (autonomous = submit matching applications without asking each time, review first = show the first one then run, prepare only = never submit)
+- Work pattern: (full-time, part-time, shifts, nights, weekends, contract, seasonal)
+- Travel or territory: (how much, driving licence, own vehicle)
+- Profession-specific limits: (for example commission-only roles, on-call work, lifting)
 - Daily batch size:
 - Sources to prefer or avoid:
+- Extra folders to read career material from:
+- LinkedIn access: (signed-in browser / PDF or data export / none)
+- Google Drive sync: (off / synced folder / connector, and the Drive folder name)
 - Apply to companies in these industries? (for example gambling, defence, crypto): 
 
 ## Writing-style rules for anything written in my name
@@ -39,6 +46,9 @@ Re-read this file at the start of every session. Add every newly answered form q
 | How did you hear about us | The source used (for example LinkedIn) |
 | Previously employed by this company / relatives there | |
 | Willing to work on-site / hybrid | |
+| Licence or registration required for the role | Use the licences table in master.md |
+| Driving licence | |
+| Background check, if the role needs one | |
 
 ## Salary rule
 

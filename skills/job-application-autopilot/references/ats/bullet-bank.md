@@ -27,6 +27,8 @@ If no hard number exists, use:
 
 ## Before & After Transformations
 
+The numbers below are examples of shape only. Every number on a real CV must come from master.md.
+
 ### IT / ServiceNow / ITSM
 
 | ❌ Weak (Duty) | ✅ Strong (Accomplishment) |
@@ -63,6 +65,37 @@ If no hard number exists, use:
 | "Ran Google Ads" | "Managed $25K/month Google Ads budget, achieving 3.8x ROAS through continuous A/B testing and audience segmentation" |
 | "Managed social media" | "Grew Instagram following from 800 to 12,000+ in 6 months by executing targeted content strategy and TikTok ad campaigns" |
 | "Wrote content" | "Produced 40+ HIPAA-compliant healthcare content pieces per quarter, contributing to 65% increase in GBP profile views" |
+
+### Sales / Customer Success
+
+| ❌ Weak | ✅ Strong |
+|---|---|
+| "Responsible for sales" | "Closed $1.4M in new business in 2024, 118% of quota, ranking 2nd of 14 account executives" |
+| "Made cold calls" | "Booked 22 qualified meetings a month through outbound calls and email, adding $900K to pipeline" |
+| "Looked after clients" | "Managed 45 mid-market accounts with 94% renewal and 12% average expansion" |
+
+### Healthcare / Education
+
+| ❌ Weak | ✅ Strong |
+|---|---|
+| "Took care of patients" | "Cared for up to 6 post-surgical patients per shift on a 28-bed ward, mentoring 4 newly qualified nurses" |
+| "Taught maths" | "Taught maths to 5 classes of 30 students aged 11 to 16, raising the pass rate from 68% to 81% in two years" |
+
+### Finance / HR / Administration
+
+| ❌ Weak | ✅ Strong |
+|---|---|
+| "Did month-end" | "Cut month-end close from 9 to 5 days for 3 entities by automating reconciliations in Excel" |
+| "Hired people" | "Filled 60 roles in 12 months and reduced average time to hire from 48 to 31 days" |
+| "Helped the office" | "Managed calendars and travel for 3 directors and processed 150 invoices a month" |
+
+### Operations / Trades / Hospitality / Retail
+
+| ❌ Weak | ✅ Strong |
+|---|---|
+| "Worked in a warehouse" | "Picked and packed 180 orders per shift at 99.6% accuracy, operating reach and counterbalance forklifts" |
+| "Did electrical work" | "Installed and tested electrical systems in 40 new homes, passing every final inspection first time" |
+| "Worked in a restaurant" | "Supervised 12 front-of-house staff serving 200 covers a night" |
 
 ### Management / Leadership
 
