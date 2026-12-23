@@ -4,6 +4,14 @@ Status: DRAFT | CONFIRMED by candidate on <YYYY-MM-DD>
 Built from: <list of files in inputs/ that were read>
 Rule: nothing goes into a CV, form or message unless it is in this file.
 
+## 0. Profession
+
+- Profession:
+- Field and specialisms:
+- Industries worked in:
+- Level: (student, entry, mid, senior, lead, manager, director, executive)
+- Other tracks this person would apply for:
+
 ## 1. Identity and contact (use these on every application)
 
 - Name on documents:
@@ -13,7 +21,7 @@ Rule: nothing goes into a CV, form or message unless it is in this file.
 - City, country of residence:
 - Nationality / nationalities:
 - LinkedIn:
-- GitHub / portfolio / website:
+- Work samples: (portfolio, website, GitHub, showreel, publications, whatever fits the profession)
 - Retired contact details (never use): 
 
 ## 2. Headline facts
@@ -28,15 +36,16 @@ Rule: nothing goes into a CV, form or message unless it is in this file.
 ### <Official title>, <Company>, <City, Country>
 - Dates: <Mon YYYY> to <Mon YYYY | Present>
 - Type: full-time / contract / freelance; team size: 
-- Domain / product:
-- Tech used:
+- Employer's business, and customers, patients, students or users served:
+- Scale: (budget, quota, territory, caseload, class size, site size, volume)
+- Tools, systems, equipment and methods used:
 - Raw achievements (with numbers and source):
   - 
 - Source: <file name or "candidate, date">
 
 (repeat per role; keep gaps visible)
 
-## 4. Skills table (answers every "years of X" question; never round up)
+## 4. Skills table: tools, methods, equipment and domain knowledge (answers every "years of X" question; never round up)
 
 | Skill | Category | Years (professional) | Last used | Depth | Evidence (roles) |
 |---|---|---|---|---|---|
@@ -59,6 +68,11 @@ Rule: nothing goes into a CV, form or message unless it is in this file.
 
 - <Degree>, <Field>, <Institution>, <Country>, <Year>
 - <Certification>, <Issuer>, <Year>
+
+### Licences and registrations (a hard filter in regulated professions)
+
+| Licence or registration | Issuing body | Country or state | Valid until | Status |
+|---|---|---|---|---|
 
 ## 8. Languages
 

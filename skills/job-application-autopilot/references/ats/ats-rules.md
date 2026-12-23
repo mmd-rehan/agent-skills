@@ -110,6 +110,11 @@ JANE DOE
 | Function | Verbs |
 |---|---|
 | Engineering/Dev | Architected, Developed, Deployed, Optimized, Automated, Migrated, Integrated |
+| Sales | Closed, Won, Exceeded, Prospected, Negotiated, Expanded, Renewed |
+| Healthcare | Assessed, Administered, Monitored, Coordinated, Educated, Triaged |
+| Education | Taught, Designed, Assessed, Coached, Differentiated, Raised |
+| Trades/Production | Installed, Built, Inspected, Maintained, Repaired, Commissioned |
+| Service/Hospitality | Served, Resolved, Trained, Hosted, Upsold, Supervised |
 | Management | Spearheaded, Led, Directed, Oversaw, Championed, Scaled, Mentored |
 | Analysis | Analyzed, Identified, Assessed, Forecasted, Modeled, Synthesized |
 | Marketing | Drove, Grew, Launched, Increased, Generated, Optimized, Executed |

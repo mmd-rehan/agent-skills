@@ -11,6 +11,8 @@ Agents often have more than one way to drive a browser. Know what each can do be
 | Headless automation (Playwright and similar) | Fast for scraping job lists. | No sign-ins, often blocked by bot detection. Rarely suitable for submitting applications. |
 
 Practical rules:
+- The person signs in to LinkedIn and job boards themselves. If a session has expired, hand off the sign-in and work elsewhere meanwhile.
+- LinkedIn restricts automated use of accounts. If it shows a warning, a verification step or unusual-activity message, stop using it, tell the person, and switch to employer sites.
 - If more than one browser or device is connected, ask the candidate which to use. Do not guess.
 - Work in the visible tab. Background tabs may not render or accept typing, which shows up as fields that look filled but are empty on submit.
 - If a site works badly in one browser (an upload button does nothing, a new tab is blocked), try the other before giving up.
@@ -79,4 +81,4 @@ An application counts as Applied only when you see a confirmation page or messag
 
 ## High-volume tip: an answer table
 
-For repetitive platforms, keep a small table of question patterns to answers, built from answers.md (for example "sponsorship" to "Yes", "authorized to work" to "No", "years.*react" to the React row of the skills table, "notice" to "30 days"). Apply it consistently, and add a rule each time a new question appears. Never let a pattern answer a question it does not truly match. When no rule matches, hand off.
+For repetitive platforms, keep a small table of question patterns to answers, built from answers.md (for example "sponsorship" to "Yes", "authorized to work" to "No", "years.*<skill>" to that skill's row in the skills table, "notice" to "30 days"). Apply it consistently, and add a rule each time a new question appears. Never let a pattern answer a question it does not truly match. When no rule matches, hand off.

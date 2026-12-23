@@ -27,7 +27,7 @@ npx @mmd-rehan/agent-skills add --all --force
 
 | Skill | What it does |
 | ----- | ------------ |
-| [`job-application-autopilot`](./skills/job-application-autopilot) | End-to-end job search automation. Drop your career material in a folder, it builds a verified `master.md`, generates ATS-optimized CVs, finds and applies to jobs, logs every application, drafts recruiter outreach for your approval, and turns your inbox into an action list. |
+| [`job-application-autopilot`](./skills/job-application-autopilot) | End-to-end job search automation for any profession, from sales and marketing to nursing and trades. Tell it your profession and share your LinkedIn or CVs, and it builds a verified `master.md`. It supports multiple profiles and optional Google Drive sync, generates ATS-optimized CVs, finds and applies to jobs, logs every application, drafts recruiter outreach for your approval, and turns your inbox into an action list. |
 | [`token-sentinel`](./skills/token-sentinel) | Monitors API token usage and rate limits in the background and resumes work after a limit resets. |
 
 ## Where skills go

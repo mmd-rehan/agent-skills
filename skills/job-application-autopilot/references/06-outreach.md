@@ -7,7 +7,7 @@ A short, specific message to a recruiter or hiring manager for a role the candid
 ## Who to contact
 
 - The recruiter named on the posting, or the "posted by" person on LinkedIn.
-- The hiring manager or engineering manager for the team (search the company on LinkedIn by team or title).
+- The hiring manager or head of the department (sales manager, ward manager, head teacher, site manager) (search the company on LinkedIn by team or title).
 - Agencies that specialise in the target country and in international candidates.
 
 Contact one or two people per role, not the whole company.
@@ -26,13 +26,13 @@ Send from the email address on the CV, so replies reach the inbox the candidate 
 
 Follow the candidate's writing-style rules from answers.md. Defaults that work:
 - Under 120 words for email, under 300 characters for a LinkedIn connection note.
-- One line on who they are and the exact role. One concrete matching achievement with a number. One plain line on the visa or relocation situation ("I am based in <city> and would need visa sponsorship, I handle relocation myself"). A simple ask ("Happy to share more or jump on a short call").
+- One line on who they are and the exact role. One concrete matching achievement with a number. If it applies, one plain line on the visa or relocation situation ("I am based in <city> and would need visa sponsorship, I handle relocation myself"). A simple ask ("Happy to share more or jump on a short call").
 - No flattery, no buzzwords, no long CV recap. Plain sentences read as human.
 - Subject line for email: "<Role> application, <Name>".
 
 Example (adapt, do not copy verbatim):
 
-> Hi <first name>, I just applied for the <role> role at <company>. I have <n> years building <relevant thing>, most recently <one achievement with a number>. I am based in <city> and would need visa sponsorship, relocation I can handle myself. Happy to share more or have a short call if it helps. Thanks, <name>
+> Hi <first name>, I just applied for the <role> role at <company>. I have <n> years in <relevant work>, most recently <one achievement with a number>. I am based in <city> and would need visa sponsorship, relocation I can handle myself. Happy to share more or have a short call if it helps. Thanks, <name>
 
 ## Follow-ups
 

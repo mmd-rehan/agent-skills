@@ -18,9 +18,16 @@ Never answer "Yes" to authorization to pass a filter. It wastes everyone's time 
 - Platforms often pre-fill these fields from the CV, sometimes wrongly. Correct the pre-filled value, and mention that you did in the log notes.
 - If a field only allows whole numbers and the true value is 3.5, enter 3.
 
+## Licences, checks and practical requirements
+
+- "Do you hold <licence>?": the truth from the licences table, for that country, today. Pending or expired means "No", with an explanation in a free-text field.
+- "Do you have a driving licence or your own vehicle?" and "Can you work nights or weekends?": from answers.md.
+- "Do you consent to a background check?": normally fine if answers.md covers it. Questions about criminal record or health always go to the human.
+- "What was your quota, budget or caseload?": only numbers in master.md. If the figure is confidential to an employer, hand off.
+
 ## Salary
 
-Follow the salary rule in answers.md. A good default rule:
+Follow the salary rule in answers.md. Check whether the form means base pay, total with commission or bonus, or an hourly rate, and answer in the same terms. A good default rule:
 1. Free-text field: "Open, aligned with market rate for the role and location."
 2. Required number and the posting shows a band: a figure inside the band, around the lower-middle.
 3. Required number and no band: a market median for the role, seniority and city, in the currency and period the form asks for (monthly vs yearly matters).
