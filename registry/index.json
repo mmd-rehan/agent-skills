@@ -1,7 +1,13 @@
 {
-  "generatedAt": "2026-12-23T08:40:10.490Z",
-  "totalSkills": 2,
+  "generatedAt": "2026-12-27T16:27:10.692Z",
+  "totalSkills": 3,
   "skills": {
+    "action-video": {
+      "name": "action-video",
+      "description": "Guided, step-by-step making of an action video, from idea and 3D draft to character sheets, clips from any AI video model and the finished film. Use for /action-video or any request to make or continue one.",
+      "category": "video",
+      "version": "0.1.0"
+    },
     "job-application-autopilot": {
       "name": "job-application-autopilot",
       "description": "Job application automation for any profession: builds a verified master profile from LinkedIn and career files, supports multiple profiles and optional Google Drive sync, generates ATS-optimized CVs, finds and applies to jobs, logs everything, drafts recruiter outreach for approval, and triages the inbox into action items.",

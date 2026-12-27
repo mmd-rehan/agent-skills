@@ -27,6 +27,7 @@ npx @mmd-rehan/agent-skills add --all --force
 
 | Skill | What it does |
 | ----- | ------------ |
+| [`action-video`](./skills/action-video) | Makes an action video with you, step by step. It asks for your idea and style, saves the look as numbers, plans the camera in a simple 3D draft, prepares character pictures and timed prompts for the AI video model you choose, asks whether you want a test or the full video, then joins the best takes. |
 | [`job-application-autopilot`](./skills/job-application-autopilot) | End-to-end job search automation for any profession, from sales and marketing to nursing and trades. Tell it your profession and share your LinkedIn or CVs, and it builds a verified `master.md`. It supports multiple profiles and optional Google Drive sync, generates ATS-optimized CVs, finds and applies to jobs, logs every application, drafts recruiter outreach for your approval, and turns your inbox into an action list. |
 | [`token-sentinel`](./skills/token-sentinel) | Monitors API token usage and rate limits in the background and resumes work after a limit resets. |
 
