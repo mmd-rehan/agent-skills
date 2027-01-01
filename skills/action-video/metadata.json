@@ -1,0 +1,6 @@
+{
+  "name": "action-video",
+  "description": "Guided, step-by-step making of an action video, from idea and 3D draft to character sheets, clips from any AI video model and the finished film. Use for /action-video or any request to make or continue one.",
+  "category": "video",
+  "version": "0.1.0"
+}
